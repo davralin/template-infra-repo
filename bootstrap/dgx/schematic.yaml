@@ -1,0 +1,9 @@
+customization:
+  extraKernelArgs:
+    - arm64.nobti
+  systemExtensions:
+    officialExtensions:
+      - siderolabs/realtek-firmware
+      - siderolabs/nonfree-kmod-nvidia-production
+      - siderolabs/nvidia-container-toolkit-production
+      - siderolabs/kata-containers

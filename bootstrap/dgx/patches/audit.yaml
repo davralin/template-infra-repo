@@ -1,0 +1,57 @@
+apiVersion: v1alpha1
+kind: KubeAuditPolicyConfig
+configuration:
+  apiVersion: audit.k8s.io/v1
+  kind: Policy
+  omitStages:
+    - RequestReceived
+  rules:
+    - level: None
+      nonResourceURLs:
+        - /healthz*
+        - /livez*
+        - /readyz*
+        - /version
+        - /openapi*
+    - level: Metadata
+      resources:
+        - group: ""
+          resources:
+            - secrets
+            - configmaps
+    - level: Request
+      verbs:
+        - create
+        - update
+        - patch
+        - delete
+      resources:
+        - group: rbac.authorization.k8s.io
+          resources:
+            - roles
+            - rolebindings
+            - clusterroles
+            - clusterrolebindings
+        - group: admissionregistration.k8s.io
+          resources:
+            - mutatingwebhookconfigurations
+            - validatingwebhookconfigurations
+        - group: authentication.k8s.io
+          resources:
+            - tokenreviews
+        - group: authorization.k8s.io
+          resources:
+            - subjectaccessreviews
+        - group: ""
+          resources:
+            - namespaces
+            - serviceaccounts
+    - level: Metadata
+---
+apiVersion: v1alpha1
+kind: KubeAPIServerConfig
+extraArgs:
+  audit-log-path: /var/log/audit/kube/kube-apiserver.log
+  audit-log-maxage: "30"
+  audit-log-maxbackup: "10"
+  audit-log-maxsize: "100"
