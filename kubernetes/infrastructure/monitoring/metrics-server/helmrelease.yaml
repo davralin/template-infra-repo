@@ -1,0 +1,29 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &name metrics-server
+  namespace: flux-system
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: *name
+  targetNamespace: metrics-server
+  driftDetection:
+    mode: enabled
+  install:
+    createNamespace: true
+    remediation:
+      retries: 10
+  upgrade:
+    remediation:
+      retries: 10
+  values:
+    fullnameOverride: *name
+    args: # This requires a dedicated cert from each cluster to be mounted into the pod.
+      - --kubelet-insecure-tls
+    metrics:
+      enabled: true
+    serviceMonitor:
+      enabled: true

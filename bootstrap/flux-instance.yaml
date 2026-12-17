@@ -1,7 +1,7 @@
 apiVersion: fluxcd.controlplane.io/v1
 kind: FluxInstance
 metadata:
-  name: base
+  name: flux
   namespace: flux-system
 spec:
   distribution:
@@ -10,5 +10,5 @@ spec:
   sync:
     kind: GitRepository
     url: https://github.com/davralin/template-infra-repo.git
-    ref: "main"
+    ref: "refs/heads/main"
     path: ./kubernetes/type/single
